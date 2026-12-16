@@ -129,11 +129,15 @@ Puppet::Functions.create_function(:'simplib::passgen::legacy::passgen') do
       prefix = "$#{settings['crypt_map'][options['hash']]}$"
       hashed = passwd.crypt("#{prefix}#{salt}")
 
-      # A String#crypt without modular crypt support ignores the prefix and
-      # returns a traditional DES hash
+      # String#crypt ignores the prefix and returns a traditional DES hash when
+      # it lacks modular crypt support. On puppetserver this happens when JRuby
+      # can't load its native extensions, e.g. because java.io.tmpdir is on a
+      # noexec filesystem, and JRuby falls back to a pure-Java DES crypt.
       unless hashed.start_with?(prefix)
         raise("simplib::passgen: Could not generate a '#{options['hash']}' hash for '#{identifier}': " \
-              "String#crypt returned a result without the '#{prefix}' prefix, so this Ruby or system can't produce that hash type")
+              "String#crypt ignored the '#{prefix}' prefix and returned a DES hash. On puppetserver, this usually means JRuby " \
+              'could not load its native extensions; set java.io.tmpdir to a directory that allows exec ' \
+              '(pupmod::master::sysconfig::java_temp_dir on SIMP systems)')
       end
 
       return hashed
