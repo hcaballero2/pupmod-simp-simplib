@@ -5,9 +5,8 @@
 # * The minimum length password that this function will return is `8`
 #   characters.
 # * Terminates catalog compilation if `password_options` contains invalid
-#   parameters, any simpkv operation fails, the password cannot be created
-#   in the allotted time, or the system cannot produce the requested `hash`
-#   type.
+#   parameters, any simpkv operation fails or the password cannot be created
+#   in the allotted time.
 #
 Puppet::Functions.create_function(:'simplib::passgen::simpkv::passgen') do
   # @param identifier Unique `String` to identify the password usage.
@@ -130,8 +129,7 @@ Puppet::Functions.create_function(:'simplib::passgen::simpkv::passgen') do
   #       new password.
   #
   # @raise Exception if `password_options` contains invalid parameters,
-  #   a simpkv operation fails, password generation times out, or the system
-  #   cannot produce the requested `hash` type
+  #   a simpkv operation fails, or password generation times out
   #
   dispatch :passgen do
     required_param 'String[1]', :identifier

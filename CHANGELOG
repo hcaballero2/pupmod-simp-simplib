@@ -1,7 +1,6 @@
 * Wed Dec 16 2026 Hazel Caballero <hazel@sicura.us> - 7.2.5
-- `simplib::passgen` now fails catalog compilation when the system can't
-  produce the requested `hash` type (`md5`, `sha256` or `sha512`). It
-  previously returned a traditional DES hash without any error.
+- `simplib::passgen` now checks that the hash it returns is the type that was
+  requested
 
 * Tue Dec 08 2026 Steven Pritchard <steve@sicura.us> - 7.2.4
 - `simplib::gen_random_password` now picks characters with `SecureRandom`

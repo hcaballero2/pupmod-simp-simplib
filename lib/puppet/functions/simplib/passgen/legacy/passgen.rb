@@ -7,9 +7,8 @@
 #   characters.
 # * Terminates catalog compilation if the password storage directory
 #   cannot be created/accessed by the Puppet user, the password cannot
-#   be created in the allotted time, files not owned by the Puppet
-#   user are present in the password storage directory, or the system
-#   cannot produce the requested `hash` type.
+#   be created in the allotted time, or files not owned by the Puppet
+#   user are present in the password storage directory.
 #
 Puppet::Functions.create_function(:'simplib::passgen::legacy::passgen') do
   # @param identifier Unique `String` to identify the password usage.
