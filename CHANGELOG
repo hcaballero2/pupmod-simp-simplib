@@ -1,7 +1,38 @@
-* Mon Nov 23 2026 Hazel Caballero <hazel@sicura.us> - 7.2.2
+* Wed Dec 16 2026 Hazel Caballero <hazel@sicura.us> - 7.2.5
 - `simplib::passgen` now fails catalog compilation when the system can't
   produce the requested `hash` type (`md5`, `sha256` or `sha512`). It
   previously returned a traditional DES hash without any error.
+
+* Tue Dec 08 2026 Steven Pritchard <steve@sicura.us> - 7.2.4
+- `simplib::gen_random_password` now picks characters with `SecureRandom`
+  instead of `Kernel#rand`, and no longer avoids repeating the previous
+  character or character class. This applies to every password and salt
+  `simplib::passgen` generates.
+
+* Mon Nov 30 2026 Steven Pritchard <steve@sicura.us> - 7.2.3
+- Fixed `simp_file_line` failing with "No such file or directory" when the
+  target file does not exist. It now creates the file, as documented, with
+  the default owner, group and mode. The directory must already exist.
+- Fixed `simp_file_line` joining the new line onto the last line of a file
+  that does not end with a newline
+- Fixed `simp_file_line` with `ensure => absent` never removing a `line` that
+  ends with a newline
+- Fixed `simp_file_line` with `ensure => absent` and `deconflict => true`
+  rewriting a file whose content a `file` resource manages
+
+* Mon Nov 30 2026 Roger Meier <r.meier@siemens.com> - 7.2.3
+- Fix the `runlevel` fact on systemd-only distributions without
+  `/sbin/runlevel` (e.g. Fedora 43+). It now reports the highest active
+  runlevel-mapped target.
+
+* Mon Nov 23 2026 Hazel Caballero <hazel@sicura.us> - 7.2.2
+- Fixed Ruby 4 "literal string will be frozen" warnings from the `runlevel`
+  `telinit` provider and `simplib::simp_version()`
+- `simplib::install` now calls `stdlib::ensure_packages()` instead of the
+  deprecated `ensure_packages()` and `merge()`. Requires `puppetlabs/stdlib`
+  >= 9.0.0
+- Corrected the README fact list: added four undocumented `simplib__*` facts
+  and fixed two entries that named files instead of facts
 
 * Wed Oct 14 2026 Hazel Caballero <hazel@sicura.us> - 7.2.1
 - Fix the `simplib__networkmanager` fact on hosts where NetworkManager is

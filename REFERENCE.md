@@ -38,7 +38,7 @@
 * [`simplib::dlookup`](#simplib--dlookup): A function for performing lookups targeted at ease of use with defined types.  Quite often you need to override something in an existing defi
 * [`simplib::error`](#simplib--error)
 * [`simplib::filtered`](#simplib--filtered): Hiera v5 backend that takes a list of allowed hiera key names, and only returns results from the underlying backend function that match those
-* [`simplib::gen_random_password`](#simplib--gen_random_password): Generates a random password string.  Terminates catalog compilation if the password cannot be created in the allotted time.
+* [`simplib::gen_random_password`](#simplib--gen_random_password): Generates a random password string.  Each character is chosen with Ruby's `SecureRandom`: first one of the character lists allowed by `comple
 * [`simplib::hash_to_opts`](#simplib--hash_to_opts): Turn a hash into a options string, for use in a shell command
 * [`simplib::host_is_me`](#simplib--host_is_me): Detect if a local system identifier hostname/IPv4 address matches a specified hostname/IPv4 address or an entry in a list of hostnames and/or
 * [`simplib::in_bolt`](#simplib--in_bolt): Returns ``true`` if the run is active inside of Bolt and ``false`` otherwise.  Presently, this function is extremely basic. However, this che
@@ -673,6 +673,11 @@ Example:
 
 In this example, Puppet will ensure both of the specified lines are
 contained in the file /etc/sudoers.
+
+If the file does not exist, it is created with the default owner, group
+and mode. To control those, also declare a `file` resource for the path
+without `content` or `source`; it is applied first. The directory that
+holds the file must already exist.
 
 This is an enhancement to the stdlib file_line that allows for the
 following additional options:
@@ -1506,12 +1511,18 @@ Type: Ruby 4.x API
 
 Generates a random password string.
 
+Each character is chosen with Ruby's `SecureRandom`: first one of the
+character lists allowed by `complexity`, then a character from that list.
+
 Terminates catalog compilation if the password cannot be created
 in the allotted time.
 
 #### `simplib::gen_random_password(Integer[8] $length, Optional[Integer[0,2]] $complexity, Optional[Boolean] $complex_only, Optional[Variant[Integer[0],Float[0]]] $timeout_seconds)`
 
 Generates a random password string.
+
+Each character is chosen with Ruby's `SecureRandom`: first one of the
+character lists allowed by `complexity`, then a character from that list.
 
 Terminates catalog compilation if the password cannot be created
 in the allotted time.
